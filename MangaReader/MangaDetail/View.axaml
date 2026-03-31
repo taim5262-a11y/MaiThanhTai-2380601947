@@ -1,0 +1,36 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vc="clr-namespace:MangaReader.ViewCommon"
+        x:Class="MangaReader.MangaDetail.View"
+        Title="MangaDetail"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        CanResize="True"
+        Icon="/res/app.ico">
+
+    <Grid>
+
+        <Grid x:Name="MangaContent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <ListBox x:Name="ListBox"
+                     SelectionChanged="ListBox_OnSelectionChanged"/>
+            <Border x:Name="MainPanel"
+                    Grid.Column="1"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"/>
+        </Grid>
+        
+        <ProgressBar x:Name="ProgressBar"
+                     IsIndeterminate="True"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     IsVisible="False"/>
+        <vc:ErrorPanel x:Name="ErrorPanel"
+                       IsVisible="False"/>
+
+    </Grid>
+</Window>

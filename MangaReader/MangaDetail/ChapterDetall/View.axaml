@@ -1,0 +1,69 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="250"
+             xmlns:vc="clr-namespace:MangaReader.ViewCommon"
+             x:Class="MangaReader.MangaDetail.ChapterDetail.View">
+    <UserControl.Resources>
+        <StreamGeometry x:Key="plus">
+            M256 64c0-17.7-14.3-32-32-32s-32 
+            14.3-32 32l0 160-160 0c-17.7 0-32 
+            14.3-32 32s14.3 32 32 32l160 0 0 160c0 
+            17.7 14.3 32 32 32s32-14.3 32-32l0-160 
+            160 0c17.7 0 32-14.3 
+            32-32s-14.3-32-32-32l-160 0 0-160z
+        </StreamGeometry>
+        <StreamGeometry x:Key="minus">
+            M0 256c0-17.7 14.3-32 32-32l384 
+            0c17.7 0 32 14.3 32 32s-14.3 
+            32-32 32L32 288c-17.7 
+            0-32-14.3-32-32z
+        </StreamGeometry>
+        <StreamGeometry x:Key="fit">
+            M96 128C83.1 128 71.4 
+            135.8 66.4 147.8C61.4 
+            159.8 64.2 173.5 73.4 
+            182.6L256 365.3L256 
+            480C256 488.5 259.4 496.6 
+            265.4 502.6L329.4 566.6C338.6 
+            575.8 352.3 578.5 364.3 573.5C376.3 
+            568.5 384 556.9 384 544L384 365.3L566.6 
+            182.7C575.8 173.5 578.5 159.8 573.5 147.8C568.5 
+            135.8 556.9 128 544 128L96 128z
+        </StreamGeometry>
+    </UserControl.Resources>
+    
+    <Panel Margin="15">
+        <ProgressBar Name="ProgressBar" IsIndeterminate="True" HorizontalAlignment="Center" IsVisible="False"/>
+        <vc:ErrorPanel Name="ErrorPanel" IsVisible="False"/>
+        
+        <DockPanel Name="MainContent">
+            <TextBlock Name="TitleTextBlock" FontSize="24" TextWrapping="Wrap"
+                       TextAlignment="Center" Margin="0 0 0 15"
+                       DockPanel.Dock="Top"> Dragon Balls - Chapter 1 </TextBlock>
+            
+            <StackPanel Name="ZoomPanel" Orientation="Horizontal" Spacing="10" DockPanel.Dock="Bottom"
+                        Margin="0 15 0 0" HorizontalAlignment="Center">
+                <Button Click="PlusButton_OnClick" Padding="6">
+                    <PathIcon Width="15" Height="15" Data="{StaticResource plus}"/>
+                </Button>
+                <Button Click="MinusButton_OnClick" Padding="6">
+                    <PathIcon Width="15" Height="15" Data="{StaticResource minus}"/>
+                </Button>
+                <Button Click="FitButton_OnClick" Padding="6">
+                    <PathIcon Width="15" Height="15" Data="{StaticResource fit}"/>
+                </Button>
+            </StackPanel>
+            <ScrollViewer Name="ScrollViewer" HorizontalScrollBarVisibility="Auto" 
+                          SizeChanged="ScrollViewer_OnSizeChanged">
+                <StackPanel Name="PageListStackPanel" Spacing="15"
+                            PointerPressed="PageListStackPanel_OnPointerPressed"
+                            PointerWheelChanged="PageListStackPanel_OnPointerWheelChanged">
+                    <Border Background="Silver" MinHeight="40" Opacity="0.1"></Border>
+                    <Border Background="Silver" MinHeight="40" Opacity="0.1"></Border>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Panel>
+</UserControl>

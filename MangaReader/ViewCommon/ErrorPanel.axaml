@@ -1,0 +1,42 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="600"
+             d:DesignHeight="200"
+             x:Class="MangaReader.ViewCommon.ErrorPanel">
+
+    <Border Background="#22FF0000"
+            BorderBrush="Red"
+            BorderThickness="2"
+            CornerRadius="10"
+            Padding="20">
+
+        <DockPanel>
+
+            <!-- Retry button -->
+            <Button Name="RetryButton"
+                    DockPanel.Dock="Bottom"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Margin="0,20,0,0">
+                Retry
+            </Button>
+
+            <!-- Error message -->
+           <ScrollViewer>
+               <TextBlock Name="MessageTextBlock"
+                          Foreground="Red"
+                          FontSize="20"
+                          FontFamily="Courier"
+                          TextWrapping="Wrap"
+                          TextAlignment="Center">
+                   Oops! Something went wrong.
+               </TextBlock>
+           </ScrollViewer>
+
+
+        </DockPanel>
+    </Border>
+</UserControl>
